@@ -1,6 +1,6 @@
 const vm=require('vm'),fs=require('fs'),assert=require('assert');
 const js=fs.readFileSync('main.js','utf8');
-const panel=JSON.parse(js.match(/const centerHTML=(.*);\n/)[1]);
+const panel=JSON.parse(js.match(/const centerHTML=(.*);\r?\n/)[1]);
 const getScript=html=>html.split('<script>')[1].split('</script>')[0];
 new vm.Script(getScript(panel));new vm.Script(getScript(fs.readFileSync('cats.html','utf8')));
 const c={covered:0,Date,settings:{},randomUUID:require('crypto').randomUUID,app:{setName(){}},require,Notification:{isSupported:()=>false},ready:true,win:{isVisible:()=>true},save(){},menu(){},emit(){},panel:null};
